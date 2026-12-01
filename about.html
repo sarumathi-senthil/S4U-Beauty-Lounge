@@ -3,6 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPMM6WFLH7"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-YPMM6WFLH7');
+    </script>
     <title>About S4U Beauty Lounge — Our Story, Team & Philosophy</title>
     <meta name="description" content="Founded by Saranya Sundar, S4U Beauty Lounge is built on craft, care and a vision to grow careers in beauty.">
     <meta property="og:title" content="About S4U Beauty Lounge">
@@ -71,6 +79,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-size: 16px;
 }
 
@@ -1607,8 +1616,8 @@ nav .nav-links a.active {
   }
 
   nav .nav-links {
-    position: fixed;
-    top: 60px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -3387,7 +3396,8 @@ nav .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
+  padding: 0 1.5rem;
+  padding-top: 15px;
   width: 100%;       /* ← ADD THIS */
   overflow: visible; /* ← ADD THIS */
 }
@@ -3459,9 +3469,12 @@ nav .nav-links {
   gap: 2rem;
   align-items: center;
   list-style: none;
-  flex: 1;  /* ← ADD THIS - Takes remaining space but won't overflow */
   margin: 0;  /* ← ADD THIS - Remove default margins */
   padding: 0;  /* ← ADD THIS - Remove default padding */
+}
+
+.nav-book-btn {
+  display: none;
 }
 
 /* FIX #6: Button book should have flex-shrink: 0 */
@@ -3494,14 +3507,18 @@ nav .nav-links {
 
 @media (max-width: 768px) {
   /* Show hamburger on mobile */
+  nav {
+    overflow: visible;
+  }
+
   .hamburger-menu {
     display: flex;
   }
 
   /* Hide nav links by default on mobile */
   nav .nav-links {
-    position: fixed;
-    top: 60px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -3564,6 +3581,10 @@ nav .nav-links {
     padding: 0.75rem 1rem;
   }
 
+  .nav-book-btn-desktop {
+    display: none;
+  }
+
   .logo-icon {
     width: 170px;
     height: 70px;
@@ -3579,7 +3600,7 @@ nav .nav-links {
    ============================================ */
 
 body {
-  overflow-x: hidden;  /* ← CRITICAL: Prevent horizontal scroll */
+  overflow-x: clip;
   background: var(--gradient-dark);
   background-attachment: fixed;
   color: var(--foreground);
@@ -3597,7 +3618,7 @@ body {
         <div class="hero-overlay"></div>
         <nav>
 <div class="container" style="margin-bottom: 10px;">
-    <a href="#" class="logo">
+    <a href="index" class="logo">
         <div class="logo-icon">
           <img src="./assets/s4ulogo.svg">
         </div>
@@ -3614,8 +3635,9 @@ body {
             <a href="appointment" class="btn-book">Book Now</a>
         </li>
     </ul>
+    <a href="appointment" class="btn-book nav-book-btn-desktop">Book Now</a>
     <!-- FIXED: Changed id from "hamburger-btn" to "hamburger" -->
-    <button class="hamburger-menu" id="hamburger">
+    <button class="hamburger-menu" id="hamburger" aria-label="Toggle navigation" aria-controls="mobile-menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>

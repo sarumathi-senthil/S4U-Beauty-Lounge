@@ -3,6 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPMM6WFLH7"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-YPMM6WFLH7');
+    </script>
     <title>Appointment Booking - Begin Your Transformation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -807,6 +815,18 @@ nav .nav-links a.active {
             cursor: not-allowed;
         }
 
+        .submission-status {
+            min-height: 1em;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .submission-status.error {
+            color: hsl(0 70% 60%);
+        }
+
         /* ========== FOOTER TEXT ========== */
         .form-footer {
             text-align: center;
@@ -1188,7 +1208,6 @@ nav .nav-links a.active {
     </style>
 </head>
 <body>
- 
     <div class="container">
 
         <div class="booking-wrapper">
@@ -1338,6 +1357,7 @@ nav .nav-links a.active {
 
                     <!-- Submit Button -->
                     <button type="submit" class="form-button">Confirm Appointment</button>
+                    <p class="submission-status" id="submissionStatus" role="status" aria-live="polite"></p>
 
                     <!-- Footer -->
                     <div class="form-footer">
@@ -1386,6 +1406,8 @@ nav .nav-links a.active {
     <!-- JAVASCRIPT -->
     <script>
         const form = document.getElementById('appointmentForm');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const submissionStatus = document.getElementById('submissionStatus');
         const formInputs = {
             fullName: document.getElementById('fullName'),
             phone: document.getElementById('phone'),
@@ -1600,7 +1622,8 @@ nav .nav-links a.active {
                     service: formInputs.service.value,
                     date: formInputs.date.value,
                     time: formInputs.time.value,
-                    notes: formInputs.notes.value.trim(),
+                    city: '',
+                    concern: formInputs.notes.value.trim(),
                     bookingTime: new Date().toLocaleString()
                 };
 
@@ -1620,44 +1643,46 @@ nav .nav-links a.active {
                 document.getElementById('confirmName').textContent = formData.name;
                 document.getElementById('confirmPhone').textContent = formData.phone;
 
-                // Show success modal
-                showModal();
-
-                // Send data to Google Sheet (optional)
+                submissionStatus.classList.remove('error');
+                submissionStatus.textContent = 'Saving your appointment...';
+                submitButton.disabled = true;
                 try {
                     await sendToGoogleSheet(formData);
+                    showModal();
+                    form.reset();
+                    timeSlotContainer.innerHTML = '';
+                    Object.values(formInputs).forEach(field => {
+                        field.classList.remove('error', 'success');
+                    });
+                    submissionStatus.textContent = '';
                 } catch (error) {
                     console.error('Error saving appointment:', error);
+                    submissionStatus.classList.add('error');
+                    submissionStatus.textContent = 'We could not confirm the online save. Please contact us before trying again.';
+                } finally {
+                    submitButton.disabled = false;
                 }
-
-                // Reset form
-                form.reset();
-                timeSlotContainer.innerHTML = '';
-                Object.values(formInputs).forEach(field => {
-                    field.classList.remove('error', 'success');
-                });
             }
         });
 
-        // Function to send data to Google Sheets (optional)
+        // Function to send data to Google Sheets
         async function sendToGoogleSheet(data) {
-            // Replace with your Google Apps Script deployment URL if needed
-            const scriptURL = 'https://script.google.com/a/macros/mapmystore.com/s/AKfycbx7Zg3nfLrBGjp5xlhmYbUG9EfHCGti5qqGM3cfRXMDrERWbcPQ5saDuDo2-y76QTDt/exec';
-            
-            try {
-                const response = await fetch(scriptURL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: new URLSearchParams(data)
-                });
-                
-                if (response.ok) {
-                    console.log('Appointment saved successfully');
-                }
-            } catch (error) {
-                console.error('Error:', error);
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbz53hFHfoD_iHAU2TfujzcSqG6tzPuKfEia7MY95pzG_kMHvT47YARTe5mCShmulCx0dA/exec';
+            const response = await fetch(scriptURL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams(data)
+            });
+
+            if (!response.ok) {
+                throw new Error(`Google Apps Script returned HTTP ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.success !== true) {
+                throw new Error(result.error || 'Google Apps Script did not confirm the save');
             }
         }
 

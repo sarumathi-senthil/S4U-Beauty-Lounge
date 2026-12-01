@@ -3,6 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPMM6WFLH7"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-YPMM6WFLH7');
+    </script>
     <meta name="description" content="Explore our salon services, bridal packages and beauty academy courses. Crafted for transformation.">
     <meta name="theme-color" content="#1f0933">
     
@@ -116,6 +124,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
         }
 
         body {
@@ -125,6 +134,7 @@
             font-family: 'Inter', sans-serif;
             -webkit-font-smoothing: antialiased;
             line-height: 1.6;
+            overflow-x: clip;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -323,7 +333,8 @@ nav .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.0rem 0rem;
+  padding: 0 1.5rem;
+  padding-top: 15px;
 }
 
 .logo {
@@ -357,6 +368,10 @@ nav .nav-links {
   gap: 2rem;
   align-items: center;
   list-style: none;
+}
+
+.nav-book-btn {
+  display: none;
 }
 
 nav a {
@@ -1558,6 +1573,10 @@ section {
 
 /* Update the mobile menu styles in your CSS */
 
+.hamburger-menu {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .hamburger-menu {
     display: flex;
@@ -1568,8 +1587,8 @@ section {
   }
 
   nav .nav-links {
-    position: fixed;
-    top: 60px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -1625,6 +1644,10 @@ section {
     padding: 0.75rem 1rem;
   }
 
+  .nav-book-btn-desktop {
+    display: none;
+  }
+
   .logo-icon {
     width: 170px;
     height: 70px;
@@ -1640,7 +1663,6 @@ section {
    ============================================ */
 
 .hamburger-menu {
-  display: none;
   flex-direction: column;
   cursor: pointer;
   gap: 0.5rem;
@@ -1681,22 +1703,22 @@ section {
         <div class="hero-orb-2"></div>
         <nav>
         <div class="container" style="margin-bottom: 10px;">
-            <a href="#" class="logo">
+            <a href="index" class="logo">
                 <div class="logo-icon">
                   <img src="./assets/s4ulogo.svg">
                 </div>
                 
             </a>
             <ul class="nav-links" id="mobile-menu">
-                <li><a href="#home">Home</a></li>
+                <li><a href="index">Home</a></li>
                 <li><a href="about">About</a></li>
                 <li><a href="services#salon">Salon Services</a></li>
                 <li><a href="services#bridal">Bridal Makeup</a></li>
                 <li><a href="services#academy">Beauty Academy</a></li>
-                
+                <li class="nav-book-btn"><a href="appointment" class="btn-book">Book Now</a></li>
             </ul>
-            <a href="appointment" class="btn-book">Book Now</a>
-            <button class="hamburger-menu" id="hamburger">
+            <a href="appointment" class="btn-book nav-book-btn-desktop">Book Now</a>
+            <button class="hamburger-menu" id="hamburger" aria-label="Toggle navigation" aria-controls="mobile-menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -2234,6 +2256,23 @@ section {
     </script>
     
     <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('active');
+            hamburger.classList.toggle('active', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
         // Active Navigation Link Tracking
         function setActiveNavLink() {
             const sections = document.querySelectorAll('section[id]');

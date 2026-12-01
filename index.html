@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S4U Beauty Lounge — Transform Your Look. Elevate Your Confidence.</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPMM6WFLH7"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-YPMM6WFLH7');
+    </script>
+    <title>S4U Beauty Lounge - Transform Your Look. Elevate Your Confidence.</title>
     <meta name="description" content="Premium unisex salon, bridal transformations and a professional beauty academy. Book your transformation today.">
     <meta property="og:title" content="S4U Beauty Lounge — Salon · Bridal · Academy">
     <meta property="og:description" content="Premium salon services, bridal transformations and professional beauty training.">
@@ -108,6 +116,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -117,6 +126,7 @@ body {
   font-family: "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
   font-weight: 400;
+  overflow-x: clip;
 }
 
 h1,
@@ -427,6 +437,10 @@ nav .nav-links {
   list-style: none;
 }
 
+.nav-book-btn {
+  display: none;
+}
+
 nav a {
   color: var(--foreground);
   text-decoration: none;
@@ -466,10 +480,6 @@ nav .nav-links a.active {
 
 .btn-book:hover {
   transform: scale(1.05);
-}
-
-.nav-book-btn {
-  display: none;
 }
 
 /* ============================================
@@ -516,8 +526,8 @@ nav .nav-links a.active {
   }
 
   nav .nav-links {
-    position: fixed;
-    top: 60px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -569,6 +579,10 @@ nav .nav-links a.active {
     width: 100%;
     justify-content: center;
     padding: 0.75rem 1rem;
+  }
+
+  .nav-book-btn-desktop {
+    display: none;
   }
   .logo-icon {
   width: 170px;
@@ -2505,8 +2519,8 @@ section {
   }
 
   nav .nav-links {
-    position: fixed;
-    top: 60px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -2562,6 +2576,10 @@ section {
     padding: 0.75rem 1rem;
   }
 
+  .nav-book-btn-desktop {
+    display: none;
+  }
+
   .logo-icon {
     width: 170px;
     height: 70px;
@@ -2577,7 +2595,6 @@ section {
    ============================================ */
 
 .hamburger-menu {
-  display: none;
   flex-direction: column;
   cursor: pointer;
   gap: 0.5rem;
@@ -2610,15 +2627,13 @@ section {
    </style>
 </head>
 <body>
-    
-
     <section class="hero grain" id="home">
         <div class="hero-orb-1 orb animate-float"></div>
         <div class="hero-orb-2 orb animate-float"></div>
         <div class="hero-overlay"></div>
         <nav>
         <div class="container" style="margin-bottom: 10px;">
-            <a href="#" class="logo">
+            <a href="index" class="logo">
                 <div class="logo-icon">
                   <img src="./assets/s4ulogo.svg">
                 </div>
@@ -2630,9 +2645,9 @@ section {
                 <li><a href="services#salon">Salon Services</a></li>
                 <li><a href="services#bridal">Bridal Makeup</a></li>
                 <li><a href="services#academy">Beauty Academy</a></li>
-                
+                <li class="nav-book-btn"><a href="appointment" class="btn-book">Book Now</a></li>
             </ul>
-            <a href="appointment" class="btn-book">Book Now</a>
+            <a href="appointment" class="btn-book nav-book-btn-desktop">Book Now</a>
             <button class="hamburger-menu" id="hamburger">
                 <span></span>
                 <span></span>
@@ -2722,7 +2737,7 @@ section {
                         Bridal makeup and beauty preparation crafted to make every bride feel radiant, confident, and camera-ready for every celebration.
                         </p>
 <div class="service-discover">
-                            <a href="services">Explore Bridal Packages <span>→</span></a>
+                            <a href="services#bridal">Explore Bridal Packages <span>→</span></a>
                         </div>
                     </div>
                 </div>
@@ -2739,7 +2754,7 @@ section {
                         <p class="service-desc">
                         Join our beauty academy in Tiruppur with MSME-certified courses in makeup, hair styling, and skincare through hands-on professional training.</p>
                         <div class="service-discover">
-                            <a href="services">Explore Our Courses <span>→</span></a>
+                            <a href="services#academy">Explore Our Courses <span>→</span></a>
                         </div>
                     </div>
                 </div>
